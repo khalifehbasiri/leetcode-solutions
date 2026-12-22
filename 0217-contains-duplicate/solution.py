@@ -1,10 +1,11 @@
 class Solution:
-    def containsDuplicate(self, nums: list[int]) -> bool:
-        dupe = {}
-        
-        for x in nums:
-            if x in dupe:
+    def containsDuplicate(self, nums: List[int]) -> bool:
+        seen = set()
+
+        for num in nums:
+            if num in seen:
                 return True
-            dupe[x] = 1
-        
+            seen.add(num)
+
         return False
+        
