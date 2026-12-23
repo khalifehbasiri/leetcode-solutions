@@ -1,22 +1,14 @@
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-
         answer = [1] * len(nums)
+        prefix = suffix = 1
 
-        prefix = 1
-        suffix = 1
-
-        i = 0
-        for num in nums:
+        for i, num in enumerate(nums):
             answer[i] = prefix
             prefix *= num
-            i += 1
 
-        i = len(nums) - 1
-        while i >= 0:
+        for i in range(len(nums) - 1, -1, -1):
             answer[i] *= suffix
             suffix *= nums[i]
-            i -= 1
-        
+
         return answer
-        
