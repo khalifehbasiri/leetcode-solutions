@@ -1,35 +1,19 @@
 class Solution:
     def evalRPN(self, tokens: list[str]) -> int:
         ops = {
-    "+": operator.add,
-    "-": operator.sub,
-    "*": operator.mul,
-    "/": lambda a, b: int(a / b)
-}
-
-
+            "+": operator.add,
+            "-": operator.sub,
+            "*": operator.mul,
+            "/": lambda x, y: int(x / y)
+        }
         stack = []
-        for char in tokens:
-            if char.lstrip('-').isdigit():
-                if len(stack) >= 1:
-                    f = stack[-1]
-                    stack.append(int(char))
-                    s = int(char)
-                    
-                else:
-                    f = int(char)
-                    stack.append(int(char))
-                    
-            else:
-                print(char)
-                s = ops[char](f, s)
 
-                stack.pop()
-                stack.pop()
-                f = stack[-1] if len(stack) >= 1 else None
-                stack.append(s)
+        for token in tokens:
+            if token in ops:
+                x = stack.pop()
+                y = stack.pop()
+                stack.append(ops[token](y, x))
+            else:
+                stack.append(int(token))
         
         return stack[-1]
-                
-                
-                
